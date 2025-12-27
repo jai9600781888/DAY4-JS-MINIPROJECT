@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart System</title>
+</head>
+
+<body>
+    <!-- Mini Project 6 : Shopping Cart System   -->
+    <h2>Shopping Cart System</h2>
+    <div id="result"></div>
+
+    <script>
+        let cart = [];
+        function calculateTotal() {
+            let total = 0;
+            for (let item of cart) {
+                total += item.price;
+            }
+            return total;
+        }
+        function displayCart() {
+            console.log("----- Shopping Cart -----");
+            document.getElementById("result").innerHTML = "----- Shopping Cart -----<br>";
+            if (cart.length === 0) {
+                console.log("Cart is empty.");
+                document.getElementById("result").innerHTML += "Cart is empty.<br>";
+            } else {
+                for (let item of cart) {
+                    console.log(item.name + " - ₹" + item.price);
+                    document.getElementById("result").innerHTML += item.name + " - ₹" + item.price + "<br>";
+                }
+                console.log("Total: ₹" + calculateTotal());
+                document.getElementById("result").innerHTML += "Total: ₹" + calculateTotal() + "<br>";
+            }
+            console.log("-------------------------");
+            document.getElementById("result").innerHTML += "-------------------------<br>";
+        }
+
+        while (true) {
+            let action = prompt("Choose an action: add, remove, view, exit").toLowerCase();
+
+            if (action === "add") {
+                let itemName = prompt("Enter item name:");
+                let itemPrice = parseFloat(prompt("Enter item price (₹):"));
+                cart.push({ name: itemName, price: itemPrice });
+                console.log(itemName + " added to cart.");
+            } else if (action === "remove") {
+                let itemName = prompt("Enter item name to remove:");
+                let index = cart.findIndex(item => item.name.toLowerCase() === itemName.toLowerCase());
+                if (index !== -1) {
+                    console.log(cart[index].name + " removed from cart.");
+                    cart.splice(index, 1);
+                } else {
+                    console.log("Item not found in cart.");
+                }
+            } else if (action === "view") {
+                displayCart();
+            } else if (action === "exit") {
+                console.log("Thank you for shopping!");
+                break;
+            } else {
+                console.log("Invalid action! Please choose add, remove, view, or exit.");
+            }
+        }
+    </script>
+</body>
+
+</html>

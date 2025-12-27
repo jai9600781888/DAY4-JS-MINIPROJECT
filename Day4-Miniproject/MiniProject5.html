@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> Mini Project 5 </title>
+</head>
+<body>
+    <!-- Mini Project 5 : ATM Cash Withdrawal System.  -->
+  <h2>ATM Cash Withdrawal System</h2>
+  <div id="result"></div>
+
+  <script>
+   
+    let balance = 5000;
+  
+    let withdrawAmount = parseInt(prompt("Enter amount to withdraw:"));
+    
+    let message = "";
+    if (withdrawAmount <= 0) {
+      message = "Invalid amount! Please enter a positive value.";
+    } else if (withdrawAmount > balance) {
+      message = "Insufficient balance! Your current balance is ₹" + balance;
+    } else {
+      balance -= withdrawAmount; 
+      message = "Withdrawal successful! You withdrew ₹" + withdrawAmount +
+                ". Remaining balance: ₹" + balance;
+    }
+
+    console.log(message);
+    document.getElementById("result").innerHTML = message;
+  </script>
+</body>
+</html>
